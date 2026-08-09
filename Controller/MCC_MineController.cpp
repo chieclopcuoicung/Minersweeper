@@ -185,6 +185,11 @@ void MCC_MineController::onCreateBotRoomRequested()
             connect(panel, &MVC_BattleRaceRoomPanel::cellRightClicked,
                     this, &MCC_MineController::onBattleRaceCellRightClicked, Qt::UniqueConnection);
             m_view->showBattleRaceRoom();
+        } else if (mode == GAME_MODE_TURN_BASED || mode == GAME_MODE_TERRITORY || mode == GAME_MODE_VERSUS) {
+            auto *dialog = new MVC_ResultDialog(
+            MVC_ResultDialog::Sad, QString("This mode is coming soon!\nPlease try Race mode."), m_view);
+            dialog->show();
+            return;
         }
     });
     connect(m_createRoomDialog, &MVC_CreateRoomDialog::dialogClosed, this, [this]() {
