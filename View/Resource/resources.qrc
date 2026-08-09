@@ -1,0 +1,27 @@
+<RCC>
+    <qresource prefix="/">
+        <file alias="icons/menu.png">icons/menu.png</file>
+        <file alias="icons/settings.png">icons/settings.png</file>
+        <file alias="icons/minimize.png">icons/minimize.png</file>
+        <file alias="icons/fullscreen.png">icons/fullscreen.png</file>
+        <file alias="icons/close.png">icons/close.png</file>
+        <file alias="icons/user.png">icons/user.png</file>
+        <file alias="icons/me.png">icons/me.png</file>
+        <file alias="icons/send.png">icons/send.png</file>
+        <file alias="icons/eye.png">icons/eye.png</file>
+        <file alias="icons/invisible.png">icons/invisible.png</file>
+        <file alias="icons/cancel.png">icons/cancel.png</file>
+        <file alias="icons/back.png">icons/back.png</file>
+        <file alias="icons/success.png">icons/success.png</file>
+        <file alias="icons/error.png">icons/error.png</file>
+        <file alias="icons/sad.png">icons/sad.png</file>
+        <file alias="icons/down.png">icons/down.png</file>
+        <file alias="icons/flag.png">icons/flag.png</file>
+        <file alias="icons/bomb.png">icons/bomb.png</file>
+        <file alias="icons/collision.png">icons/collision.png</file>
+        <file alias="icons/clock.png">icons/clock.png</file>
+        <file alias="icons/question.png">icons/question.png</file>
+        <file alias="icons/flag_done.png">icons/flag_done.png</file>
+        <file alias="icons/happy.png">icons/happy.png</file>
+    </qresource>
+</RCC>
