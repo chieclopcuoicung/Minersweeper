@@ -23,6 +23,7 @@ protected:
 signals:
     void minimizeClicked();
     void maximizeClicked();
+    void aboutClicked();
     void closeClicked();
     void logoutClicked();
     void debugMineClicked();

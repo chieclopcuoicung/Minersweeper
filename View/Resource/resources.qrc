@@ -23,5 +23,6 @@
         <file alias="icons/question.png">icons/question.png</file>
         <file alias="icons/flag_done.png">icons/flag_done.png</file>
         <file alias="icons/happy.png">icons/happy.png</file>
+        <file alias="icons/info.png">icons/info.png</file>
     </qresource>
 </RCC>

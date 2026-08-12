@@ -22,7 +22,6 @@ class MCC_MineController : public QObject
         static void deleteInstance();
         void setOldInfo(int size, int mines);
 
-        // ========================== OFFLINE MODE ==========================
         static void ans_cellOpened(std::vector<PointCellOpened> openedCells, bool stateGameOver);
         static void ans_flagChanged(int row, int col, bool flagged, int flagUsed, int totalMines, bool b_result);
 
@@ -30,15 +29,6 @@ class MCC_MineController : public QObject
         class MCC_MineControllerObserver : public APIC_MineModelObserver
         {
             public:
-                // ========================== ONLINE MODE ==========================
-                
-                // virtual void obs_dataUserOnlineChanged(std::vector<std::string> nicknames) override;
-                // virtual void obs_chatMessageReceived(std::string sender, int64_t timestamp, std::string message) override;
-                // virtual void obs_privateMessageReceived(std::string sender, int64_t timestamp, std::string message) override;
-                // virtual void obs_roomInviteReceived(std::string fromNickname) override;
-                
-
-                // ========================== OFFLINE MODE ==========================
                 virtual void initClass();
                 virtual void obs_gameStateChanged(GameState state);
                 virtual void obs_minesRevealed(int rowMineTriggered, int colMineTriggered, std::vector<std::pair<int,int>> mines);
@@ -46,18 +36,9 @@ class MCC_MineController : public QObject
 
                 virtual void obs_battleRaceActionReceived(APIE_ActionTarget target, int rows, int cols, int mines, APIE_RoomAction action) override;
                 virtual void obs_battleCellsOpened(std::vector<PointCellOpened> cells, bool isEnemy) override;
-                // virtual void obs_battleDebugMines(std::vector<PointCellOpened> mines) override;
-                // virtual void obs_selectionChanged(APIE_GameMode mode, int rows, int cols, int mines) override;
         };
 
     signals:
-        // ========================== ONLINE MODE ==========================
-        // void connectFinished(bool success);
-        // void onlineUsersChanged(std::vector<std::string> nicknames);
-        // void chatMessageReceived(QString sender, qint64 timestamp, QString message);
-        // void privateMessageReceived(QString sender, qint64 timestamp, QString message);
-        // void roomInviteReceived(QString fromNickname);
-        // void roomInviteResponseReceived(QString fromNickname, bool accepted);
         void battleRaceActionReceived(APIE_ActionTarget target, int rows, int cols, int mines, APIE_RoomAction action);
         void battleCellsOpened(std::vector<PointCellOpened> cells, bool isEnemy);
         void battleDebugMinesReceived(std::vector<PointCellOpened> mines);
@@ -70,29 +51,8 @@ class MCC_MineController : public QObject
         Q_DISABLE_COPY(MCC_MineController)
 
     private slots:
-        // ========================== ONLINE MODE ==========================
-        
-        // void onConnectResult(bool success);
-        // void onLoginRequested(const QString &username, const QString &password);
-        // void onRegisterRequested(const QString &nickname, const QString &username, const QString &password);
-        // void onRegisterClicked();
-        // void onRegisterBackClicked();
-        // void onOnlineUsersChanged(std::vector<std::string> nicknames);
-        // void onSendChatMessage(const QString &message);
-        // void onChatMessageReceived(QString sender, qint64 timestamp, QString message);
-        // void onPrivateMessageReceived(QString sender, qint64 timestamp, QString message);
-        // void onRequestOlderMessages(qint64 beforeTimestamp);
-        // void onLogoutRequested();
-        // void onPrivateChatRequested(const QString &playerNickname);
-        // void onBackToGlobalChat();
-        // void onCreateRoomRequested(const QString &playerName);
-        
-        // void onCreateRoomConfirmed(APIE_GameMode mode, int rows, int cols, int mines);
         void onPlayGameConfirmed(int rows, int cols, int mines);
-        // void onRoomInviteReceived(QString fromNickname);
-        // void onRoomInviteResponse(QString fromNickname, bool accepted);
         void onBattleRaceActionReceived(APIE_ActionTarget target, int rows, int cols, int mines, APIE_RoomAction action);
-        // void onSelectionChanged(APIE_GameMode mode, int rows, int cols, int mines);
         void onSelectionChangeReceived(APIE_GameMode mode, int rows, int cols, int mines);
         void onReadyRequested();
         void onBattleRaceGameStarted();
@@ -102,7 +62,6 @@ class MCC_MineController : public QObject
         void onBattleRaceDebugMinesReceived(std::vector<PointCellOpened> mines);
         void onDebugMineRequested();
 
-        // ========================== OFFLINE MODE ==========================
         void onOnlineModeSelected();
         void onOfflineModeSelected();
         void onBackToSelectMode();
@@ -114,6 +73,7 @@ class MCC_MineController : public QObject
         void onBestTimeConfirmed(const BestTimeEntry entry);
 
         void onCreateBotRoomRequested();
+        void onAboutClicked();
 
     private:
         void handlePlayerReadyChanged(bool ready);
@@ -124,7 +84,6 @@ class MCC_MineController : public QObject
         void handleGameResult(APIE_ActionTarget target, int myProgress, int enemyProgress, int correctFlags);
         void handlePeerLeft();
         void handleRoomCreated();
-        // void handleConfigUpdate(APIE_GameMode mode, int rows, int cols, int mines);
 
     private:
         MVC_MineViewManager*  m_view;                       ///< Main window reference

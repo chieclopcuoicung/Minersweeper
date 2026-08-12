@@ -12,6 +12,7 @@
 #include "MVC_OfflineSelectPanel.h"
 #include "MVC_BattleRaceRoomPanel.h"
 #include "MVC_BattleResultDialog.h"
+#include "MVC_AboutDialog.h"
 #include <QCryptographicHash>
 #include <QMetaType>
 #include <QDateTime>
@@ -64,7 +65,6 @@ MCC_MineController::MCC_MineController(MVC_MineViewManager* view, QObject* paren
     qRegisterMetaType<APIE_GameMode>("APIE_GameMode");
     qRegisterMetaType<APIE_ActionTarget>("APIE_ActionTarget");
 
-    // ========================== ONLINE MODE ==========================
     connect(m_view, &MVC_MineViewManager::onlineModeSelected,
             this,   &MCC_MineController::onOnlineModeSelected);
 
@@ -73,6 +73,9 @@ MCC_MineController::MCC_MineController(MVC_MineViewManager* view, QObject* paren
 
     connect(m_view->titleBar(), &MVC_TitleBar::debugMineClicked,
             this,   &MCC_MineController::onDebugMineRequested);
+
+    connect(m_view->titleBar(), &MVC_TitleBar::aboutClicked,
+            this,   &MCC_MineController::onAboutClicked);
 
     connect(this, &MCC_MineController::battleRaceActionReceived,
             this,   &MCC_MineController::onBattleRaceActionReceived, Qt::QueuedConnection);
@@ -495,6 +498,12 @@ void MCC_MineController::onBattleRaceCellsReceived(std::vector<PointCellOpened> 
         for (const auto &cell : cells)
             board->openCell(cell.x, cell.y, cell.adjacentValue);
     }
+}
+
+void MCC_MineController::onAboutClicked()
+{
+    MVC_AboutDialog dialog(m_view);
+    dialog.exec();
 }
 
 // ========================== OFFLINE MODE ==========================

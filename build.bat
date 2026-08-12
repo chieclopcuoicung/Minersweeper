@@ -102,8 +102,7 @@ echo.
 echo ========================================
 echo Build succeeded!
 echo Configuration: %BUILD_TYPE%
-echo Output:
-echo %EXE_PATH%
+echo Output: %EXE_PATH%
 echo ========================================
 echo.
 

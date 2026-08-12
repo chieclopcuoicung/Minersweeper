@@ -47,6 +47,12 @@ MVC_TitleBar::MVC_TitleBar(QWidget *parent)
         "QMenu::item { padding: 8px 24px; font-size: 13px; }"
         "QMenu::item:selected { background-color: #e0e0e0; }"
     );
+
+    QAction *aboutAction = menu->addAction("About");
+    connect(aboutAction, &QAction::triggered, this, &MVC_TitleBar::aboutClicked);
+    
+    menu->addSeparator();
+    
     QAction *logoutAction = menu->addAction("Logout");
     logoutAction->setVisible(false);
     m_logoutAction = logoutAction;

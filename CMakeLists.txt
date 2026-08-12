@@ -26,8 +26,12 @@ set(PROJECT_SOURCES
         main.cpp
         View/MVC_MineViewManager.cpp
         View/MVC_MineViewManager.h
+
         View/Custom/MVC_TitleBar.cpp
         View/Custom/MVC_TitleBar.h
+        View/Custom/MVC_AboutDialog.cpp
+        View/Custom/MVC_AboutDialog.h
+
         View/Common/MVC_SelectModePanel.cpp
         View/Common/MVC_SelectModePanel.h
         View/Common/MVC_ResultDialog.cpp
@@ -39,6 +43,8 @@ set(PROJECT_SOURCES
         View/Common/MVC_ConfirmDialog.cpp
         View/Common/MVC_ConfirmDialog.h
         View/Common/UserInfo.h
+        View/Common/BestTimeEntry.h
+        View/Resource/resources.qrc
 
         View/Bot/MVC_BattleRaceRoomPanel.cpp
         View/Bot/MVC_BattleRaceRoomPanel.h
@@ -56,8 +62,6 @@ set(PROJECT_SOURCES
         View/Offline/MVC_BoardGameContainer.h
         View/Offline/MVC_OfflineSelectPanel.cpp
         View/Offline/MVC_OfflineSelectPanel.h
-        View/Common/BestTimeEntry.h
-        View/Resource/resources.qrc
 
         Controller/MCC_MineController.h
         Controller/MCC_MineController.cpp
